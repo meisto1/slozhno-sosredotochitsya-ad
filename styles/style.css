@@ -5,3 +5,32 @@
   font-size: 18px;
   line-height: 1.3;
 }
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+  min-block-size: max(100vh, var(--cover-min-height));
+  padding: var(--page-padding);
+}
+
+.page-title {
+  color: var(--cover-title-color);
+  font-size: var(--cover-title-size);
+  font-weight: 700;
+  line-height: 0.825;
+}
+
+.header__title {
+  text-shadow: 4px 4px var(--cover-shadow-color);
+}
+
+.header__description {
+  justify-self: end;
+  font-weight: 700;
+}
+
+.title-decor {
+  color: var(--decor-text-color);
+  background-color: var(--accent-color);
+}
