@@ -117,3 +117,37 @@
   border-color: currentColor;
   cursor: default;
 }
+
+.content {
+  display: grid;
+  gap: var(--section-spacing);
+  padding: calc(var(--section-spacing) - 10px) var(--page-padding) var(--section-spacing);
+}
+
+.section,
+.section__articles {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.section h2,
+.section h3,
+.section h4 {
+  font-size: inherit;
+}
+
+.section__title {
+  color: var(--heading-color);
+}
+
+.article {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.article__subtitle {
+  font-weight: 400;
+}
