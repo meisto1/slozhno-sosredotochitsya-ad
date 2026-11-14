@@ -81,3 +81,39 @@
   box-shadow: 0 0 4px 2px currentColor;
   content: '';
 }
+
+.header__theme-menu {
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  display: block;
+  padding: 1px 12px 3px;
+  border: 1px solid transparent;
+  color: var(--menu-color);
+  background: transparent;
+  line-height: 1;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--menu-hover-color);
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+  outline: none;
+}
+
+.header__theme-menu-button_active,
+.header__theme-menu-button_active:hover {
+  border-color: currentColor;
+  cursor: default;
+}
