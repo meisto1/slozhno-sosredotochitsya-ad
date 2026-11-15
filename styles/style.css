@@ -151,3 +151,16 @@
 .article__subtitle {
   font-weight: 400;
 }
+
+.article a {
+  text-decoration: none;
+  text-shadow: 2px 2px var(--accent-color);
+}
+
+.article a:hover {
+  border-block-end: 1px solid;
+}
+
+.article a:focus-visible {
+  outline: 1px solid;
+}
