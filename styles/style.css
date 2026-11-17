@@ -164,3 +164,15 @@
 .article a:focus-visible {
   outline: 1px solid;
 }
+
+.gallery,
+.gallery__images {
+  display: grid;
+  gap: var(--page-padding);
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
