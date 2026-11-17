@@ -176,3 +176,14 @@
   inline-size: 100%;
   block-size: auto;
 }
+
+.footer {
+  display: grid;
+  place-items: center;
+  min-block-size: max(100vh, var(--cover-min-height));
+  padding: var(--page-padding);
+}
+
+.footer__title {
+  text-shadow: 2px 2px var(--cover-shadow-color);
+}
