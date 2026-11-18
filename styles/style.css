@@ -187,3 +187,25 @@
 .footer__title {
   text-shadow: 2px 2px var(--cover-shadow-color);
 }
+
+@media (width >= 768px) {
+  .header__title {
+    margin-inline-start: calc(-1 * var(--page-padding));
+  }
+
+  .header__description {
+    inline-size: 50%;
+  }
+
+  .content {
+    padding-block-start: 60px;
+  }
+
+  .section--split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .section--wide > .section__title {
+    max-inline-size: calc((100% - 40px) / 3);
+  }
+}
