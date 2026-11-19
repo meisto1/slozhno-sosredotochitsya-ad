@@ -209,3 +209,34 @@
     max-inline-size: calc((100% - 40px) / 3);
   }
 }
+
+@media (width >= 768px) {
+  .gallery__images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'sunset sunset ice-cream'
+      'tape   .      ice-cream'
+      'tape   street street';
+  }
+
+  .gallery__image {
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .gallery__image--sunset {
+    grid-area: sunset;
+  }
+
+  .gallery__image--ice-cream {
+    grid-area: ice-cream;
+  }
+
+  .gallery__image--tape {
+    grid-area: tape;
+  }
+
+  .gallery__image--street {
+    grid-area: street;
+  }
+}
