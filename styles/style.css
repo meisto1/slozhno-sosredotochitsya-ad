@@ -202,7 +202,11 @@
   }
 
   .section--split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section--split > .section__articles {
+    grid-column: span 2;
   }
 
   .section--wide > .section__title {
@@ -215,7 +219,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
       'sunset sunset ice-cream'
-      'tape   .      ice-cream'
+      'tape   books  ice-cream'
       'tape   street street';
   }
 
@@ -234,6 +238,10 @@
 
   .gallery__image--tape {
     grid-area: tape;
+  }
+
+  .gallery__image--books {
+    grid-area: books;
   }
 
   .gallery__image--street {
