@@ -1,14 +1,41 @@
 name: Tests
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - '**'
     tags:
       - '**'
 
+permissions:
+  contents: read
+
 jobs:
-  tests:
+  project:
+    name: Project checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          persist-credentials: false
+      - name: Browser checks
+        run: |
+          browser_check="$RUNNER_TEMP/browser-check"
+          npm install --prefix "$browser_check" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --silent --fail \
+            http://127.0.0.1:8000/ > /dev/null
+          NODE_PATH="$browser_check/node_modules" \
+            node .github/scripts/check-page.cjs http://127.0.0.1:8000/
+
+  practicum:
+    name: Practicum checks
+    # The official suite depends on repositories currently unavailable to Actions.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
       CHECKER_IMAGE: practicumweb/gha-verstka-checker:main
